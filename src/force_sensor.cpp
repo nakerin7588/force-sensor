@@ -12,6 +12,8 @@ ForceSensor::ForceSensor() : Node("force_sensor"), stream(ios), signals(ios, SIG
   std::string can_socket = this->get_parameter("can_interface").as_string();
   this->declare_parameter<int>("can_id", 0x127);
   can_id = this->get_parameter("can_id").as_int();
+  this->declare_parameter("sensor_link", "base_link");
+  sensor_link = this->get_parameter("sensor_link").as_string();
 
   RCLCPP_INFO_STREAM_ONCE(this->get_logger(), "can_interface: " << can_socket.c_str());
   RCLCPP_INFO_STREAM_ONCE(this->get_logger(), "can_id: " << can_id);
@@ -89,7 +91,7 @@ void ForceSensor::can_listen(struct can_frame &rec_frame, boost::asio::posix::ba
 
     auto msg = geometry_msgs::msg::WrenchStamped();
     msg.header.stamp = this->get_clock()->now();
-    msg.header.frame_id = "base_link";
+    msg.header.frame_id = this->sensor_link;
 
     msg.wrench.force.x = this->latest_force_x.load(std::memory_order_relaxed);
     msg.wrench.force.y = this->latest_force_y.load(std::memory_order_relaxed);

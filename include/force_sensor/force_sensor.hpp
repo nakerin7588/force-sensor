@@ -68,6 +68,7 @@ private:
 
   int natsock = socket(PF_CAN, SOCK_RAW, CAN_RAW);
   std::string topicname;
+  std::string sensor_link;
 
   std::atomic<double> latest_force_x{0.0f};
   std::atomic<double> latest_force_y{0.0f};
