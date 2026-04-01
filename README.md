@@ -24,7 +24,7 @@ The node uses two main parameters to find the sensor on the bus. You can change 
 
 ### 3. Run the Node
 
->[!WARN]
+>[!WARNING]
 >Clone this package into `src` folder it will look like `<your_ws>/src/force_sensor`.
 
 Clone the package:
