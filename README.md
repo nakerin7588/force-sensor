@@ -34,6 +34,13 @@ cd <path_to_your_ws>/src
 git clone https://github.com/nakerin7588/force_sensor.git
 ```
 
+Build package:
+
+```bash
+colcon build --packages-select force_sensor
+source install/setup.bash
+```
+
 Run the node with default settings:
 
 ```bash
