@@ -1,4 +1,4 @@
-# force-sensor
+# force_sensor
 
 This package provides a ROS 2 driver for communicating with a force sensor over a CAN interface. It listens for specific CAN frames, converts raw voltage data into force vectors, applies a coordinate rotation, and publishes the results.
 
@@ -6,7 +6,7 @@ This package provides a ROS 2 driver for communicating with a force sensor over 
 
 ### 1. Setup the CAN Interface
 
-Before running the node, ensure your CAN interface is up and running. If you are using a physical CAN-to-USB adapter on canx(x is your can adapter) at 1M bitrate, run:
+Before running the node, ensure your CAN interface is up and running. If you are using a physical CAN-to-USB adapter on canx (x is your can adapter) at 1M bitrate, run:
 
 ```bash
 sudo ip link set <your can adapter> up type can bitrate 1000000
@@ -24,7 +24,7 @@ The node uses two main parameters to find the sensor on the bus. You can change 
 
 ### 3. Run the Node
 
-[!WARN] Clone this package into `src` folder it will look like `<your_ws>/src/force_sensor`.
+[!WARN]Clone this package into `src` folder it will look like `<your_ws>/src/force_sensor`.
 
 Clone the package:
 
@@ -49,7 +49,7 @@ ros2 run force_sensor force_sensor --ros-args \
   -r __ns:=/left/leg_1
 ```
 
-[!NOTE] 0x127 hex is 295 decimal
+[!NOTE]0x127 hex is 295 decimal
 
 ### 4. Verify Output
 
@@ -59,7 +59,7 @@ To see the processed force data in real-time, open a new terminal and echo the w
 ros2 topic echo /left/leg_1/wrench
 ```
 
-[!NOTE] As per the code remarks, it is recommended to push this node into a namespace corresponding to the foot/leg position (e.g., left/leg_1) to avoid topic collisions if using multiple sensors (Topic will be namespace/wrench).
+[!NOTE]As per the code remarks, it is recommended to push this node into a namespace corresponding to the foot/leg position (e.g., left/leg_1) to avoid topic collisions if using multiple sensors (Topic will be namespace/wrench).
 
 ```bash
 ros2 run force_sensor force_sensor --ros-args -r __ns:=/left/leg_1
